@@ -1,8 +1,8 @@
 cask "pipes-local" do
-  version "0.7.8"
-  sha256 "4447ba4d2d48160baf49b77dc08307b5d7131c6633287eef1738e86a6f6d267d"
+  version "0.7.9"
+  sha256 "ab427833c2710050b816a21dd5cd1fa914489d2f728104c15acd086e40e5fb32"
 
-  url "https://api.github.com/repos/dyegovasc/pipes-app/releases/assets/769296356",
+  url "https://api.github.com/repos/dyegovasc/pipes-app/releases/assets/828205497",
       verified: "api.github.com/",
       header: [
         "Accept: application/octet-stream",
