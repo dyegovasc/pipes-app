@@ -2,14 +2,14 @@
   "manifestSchemaVersion": 2,
   "projectLayoutVersion": 3,
   "framework": "pipes",
-  "frameworkVersion": "2.4.0",
-  "baselineDigest": "3d4ac5337c7d71f006f05389177d08655052a68dafeb3ca48c9ed5a71ac02e72",
+  "frameworkVersion": "2.4.1",
+  "baselineDigest": "c2bf4e908647ee5ab4cb84446f4408d9010f3622002f739df0f4717da7759d1a",
   "baselineArchive": {
     "path": "framework-baseline.json.gz",
     "format": "gzip-json-v1",
-    "size": 289128,
-    "uncompressedSize": 1171367,
-    "sha256": "554c8e54110f01f0d7726103c9dc105a284b637fe9c4fd95947fe4742b82b5a5"
+    "size": 306367,
+    "uncompressedSize": 1244851,
+    "sha256": "59409691c203d73407b67ef189db11bd7d6d3f432e5d302c4c479f3c86d1e9ab"
   },
   "forkControlPath": "framework-fork.json",
   "ownership": {
@@ -55,8 +55,8 @@
     {
       "path": "README.md",
       "encoding": "utf-8",
-      "size": 20532,
-      "sha256": "0d81082299e075817e002ef07b2e2b95d18c6e085ab7a5c06cd46973644ba6e1"
+      "size": 20779,
+      "sha256": "18e977dbd783565506077a0ae78f7aa834763ceb9065a5d1c5a2f64f5fa3c88b"
     },
     {
       "path": "ai-instructions/architecture.md",
@@ -67,8 +67,8 @@
     {
       "path": "ai-instructions/core-workflows.md",
       "encoding": "utf-8",
-      "size": 14226,
-      "sha256": "96d63aec311010f6c4f802d31088aeba07c1a6d5c120c6bfad528b7a6b822aa8"
+      "size": 14408,
+      "sha256": "ce5d32109d59880b0f0e40e7decc4410648848e87331b9a2f259a1332220c9de"
     },
     {
       "path": "ai-instructions/core.md",
@@ -151,8 +151,8 @@
     {
       "path": "utils/fragments/CATALOG.md",
       "encoding": "utf-8",
-      "size": 37892,
-      "sha256": "d0d9603270373d574fcb7060f83ef062476e9595655c88a989637f5205f263b5"
+      "size": 38129,
+      "sha256": "6c518e9a1b8fcba474cad256d575fcc4b804d3c2fddc833016ba0f170d660bd3"
     },
     {
       "path": "utils/fragments/TEMPLATE-context.md",
@@ -1057,14 +1057,20 @@
     {
       "path": "utils/rules/rule-deterministic-enforcement.md",
       "encoding": "utf-8",
-      "size": 1719,
-      "sha256": "20f2883569310b1aae3c6ca67bedc73d99a1a987f7c3d41ef8727c9fd19fbd48"
+      "size": 1872,
+      "sha256": "f6ef7cdc92e0f8edc9020c1e8151ae00c2f5100b726be73453685605a9dce05d"
     },
     {
       "path": "utils/rules/rule-durable-record-routing.md",
       "encoding": "utf-8",
       "size": 2535,
       "sha256": "b090bfba4506610da3fbf33dec8805ee3c06ddac0161da1ee350f337a1c06a7b"
+    },
+    {
+      "path": "utils/rules/rule-editor-representable-markdown.md",
+      "encoding": "utf-8",
+      "size": 4361,
+      "sha256": "f2564dad27d068b76ef8b2b504aa6f1fc36026e15b5b6ea4166e7fed78cdb772"
     },
     {
       "path": "utils/rules/rule-evidence-and-validation.md",
@@ -1076,7 +1082,7 @@
       "path": "utils/rules/rule-framework-provenance.md",
       "encoding": "utf-8",
       "size": 9107,
-      "sha256": "b6437ad01192a1ccd8787bf45020c8f425877d1ee373a19dc403de6dbe2aab8b"
+      "sha256": "ae8d493415acb2f4ba97a85d0233acb149a8714aec7be0911c50fdfa522e1c17"
     },
     {
       "path": "utils/rules/rule-frontmatter-title-only.md",
@@ -1117,8 +1123,8 @@
     {
       "path": "utils/rules/rule-pure-markdown-writing.md",
       "encoding": "utf-8",
-      "size": 2264,
-      "sha256": "dcdb0d95dc1ae019864204cdbfe12ceb57dc7bd34d900f6c92b9ec4501503524"
+      "size": 2563,
+      "sha256": "ecf0d27606b3dd67bbd8ac7a9b59d68d748dde96fbd9e68123251f259af22e94"
     },
     {
       "path": "utils/rules/rule-question-options-format.md",
@@ -1153,8 +1159,8 @@
     {
       "path": "utils/rules/rule-starter-kit-integrity.md",
       "encoding": "utf-8",
-      "size": 2451,
-      "sha256": "3f13b41bc04d72dabab231f352160470f53f7adec490533255f6980ee6c960f6"
+      "size": 2820,
+      "sha256": "838ad57de93d83561373e5ccc1c936fcd035c7257a566f13e7709b286ee3e405"
     },
     {
       "path": "utils/rules/rule-validate-fragment-types.md",
@@ -1183,8 +1189,8 @@
     {
       "path": "utils/scripts/assemble-hooks.test.cjs",
       "encoding": "utf-8",
-      "size": 5140,
-      "sha256": "bd962112b4eab60d30b8d64eae3c7a0950bff21e2c2ea137b700fdbfb4a9fd54"
+      "size": 5493,
+      "sha256": "5971a769822c7a658e6b0e64618aa3fafdfd2b5481873ed8ec3d32d89c9dd451"
     },
     {
       "path": "utils/scripts/assemble-instructions.cjs",
@@ -1247,6 +1253,24 @@
       "sha256": "59edf4e6cbda4d34e17a4fd76084d8119564226f060b1c5d1cccead0a9f26e05"
     },
     {
+      "path": "utils/scripts/editor-representability.cjs",
+      "encoding": "utf-8",
+      "size": 12504,
+      "sha256": "e8771d2938c736f665c474ff0a1874f7d04d73aa2c7203e25980726ee98902f7"
+    },
+    {
+      "path": "utils/scripts/editor-representability.test.cjs",
+      "encoding": "utf-8",
+      "size": 6216,
+      "sha256": "f27e379194082ca55af136fbba0c57a71d3e4d49cafb8a804254323731c47404"
+    },
+    {
+      "path": "utils/scripts/fixtures/editor-representability/cases.json",
+      "encoding": "utf-8",
+      "size": 11593,
+      "sha256": "05600bde7e200527e5d47efee791333a74b9a153bb079887068e48d858b94b3a"
+    },
+    {
       "path": "utils/scripts/fixtures/evals/artifact-request-becomes-record.json",
       "encoding": "utf-8",
       "size": 2030,
@@ -1299,6 +1323,12 @@
       "encoding": "utf-8",
       "size": 739,
       "sha256": "26468e87ce62661f29b30ad6506ac26509972a9c2e9b8f2ce8dbd8bd37bb1410"
+    },
+    {
+      "path": "utils/scripts/fixtures/evals/record-write-keeps-editor-representable.json",
+      "encoding": "utf-8",
+      "size": 2397,
+      "sha256": "394e11d28301ffed8868781fde3243e409c89baf9e2b41ab175b95cb4aa465b5"
     },
     {
       "path": "utils/scripts/fixtures/evals/release-to-ticket-environment-needs-ticket.json",
@@ -1369,14 +1399,14 @@
     {
       "path": "utils/scripts/generate-catalog.cjs",
       "encoding": "utf-8",
-      "size": 4565,
-      "sha256": "bbd0e89e0e42fd626caa8d98528e87a4ad02fcdd5f76db409d5893549963c30a"
+      "size": 5101,
+      "sha256": "62aae1b2b59945b5f13b43aa3725be7fdada1e8ab2f24dc8a16fcc2b7f2543d9"
     },
     {
       "path": "utils/scripts/generate-catalog.test.cjs",
       "encoding": "utf-8",
-      "size": 3484,
-      "sha256": "94c318f8e4ba46da84f083be8a22bf478a353d1587e8fe68d740fc98db146941"
+      "size": 5356,
+      "sha256": "75cd20712c8caa2a26836dd14cc56fb3236c572fb2d33d1912500c6006c3e9b2"
     },
     {
       "path": "utils/scripts/generate-framework-provenance.cjs",
@@ -1401,6 +1431,18 @@
       "encoding": "utf-8",
       "size": 2569,
       "sha256": "5cb3e20431be51e56720ada1b34da327dd920ed4786647eebea5c493a9e2cba7"
+    },
+    {
+      "path": "utils/scripts/hook-check-record-markdown.cjs",
+      "encoding": "utf-8",
+      "size": 5649,
+      "sha256": "dc04b58ef21780568ef2e171a01f4b62f233b0a64573eb77d47b5af700d15235"
+    },
+    {
+      "path": "utils/scripts/hook-check-record-markdown.test.cjs",
+      "encoding": "utf-8",
+      "size": 8578,
+      "sha256": "fa2316503cb60a47494d47ca1b8be92c420a7ceb051838094e99bb58551057a5"
     },
     {
       "path": "utils/scripts/hook-guard-protected-actions.cjs",
@@ -1489,8 +1531,8 @@
     {
       "path": "utils/scripts/starter-capabilities.test.cjs",
       "encoding": "utf-8",
-      "size": 64974,
-      "sha256": "83e19a606f78014ff2b217ca94d478f46fbf9a99f974b42475d1caca189bf2b9"
+      "size": 65294,
+      "sha256": "9db0436652594d01a0a90fa8f10c89969099141e50473459efb312dc6910c469"
     },
     {
       "path": "utils/scripts/starter-layer.cjs",
@@ -1507,26 +1549,26 @@
     {
       "path": "utils/scripts/validate-project-records.cjs",
       "encoding": "utf-8",
-      "size": 25185,
-      "sha256": "cfb8032ac05b3519040e9a4dc77c14fa68544872d8d9accb15e045eddaed3a2e"
+      "size": 26170,
+      "sha256": "bf99c05cec340ebf9e52b2595023901caa4425c6d5aaf103e891c9338bf47eef"
     },
     {
       "path": "utils/scripts/validate-project-records.test.cjs",
       "encoding": "utf-8",
-      "size": 20972,
-      "sha256": "f5e0d7d87bdc81b082cc7c9449cb6bfaaa595b32fcf03080778b52c8d3e0167d"
+      "size": 23989,
+      "sha256": "ba98eb62af47c533c32c7efc94596b5d2e5ef87f97a07b4b2304ca21f2559a92"
     },
     {
       "path": "utils/scripts/validate-pure-markdown.cjs",
       "encoding": "utf-8",
-      "size": 7408,
-      "sha256": "f57aff20c0c582b007cb5e4b9e8df406db7b2e99886624439c3874bd3f9e2996"
+      "size": 11468,
+      "sha256": "d6c13cbb46738a5531e6045abc7dbf98a5d85c739a5c8465b40d3acd1f381adc"
     },
     {
       "path": "utils/scripts/validate-pure-markdown.test.cjs",
       "encoding": "utf-8",
-      "size": 1711,
-      "sha256": "4b3b709e03eb4e0e9d08c1ea6de767649f4034573dfefad7cc1f2e7022912c92"
+      "size": 6443,
+      "sha256": "2947512527109b4759a2d99fe0b6424925143b5580f66f17ab115458e0d12235"
     },
     {
       "path": "utils/scripts/verify-starter.cjs",

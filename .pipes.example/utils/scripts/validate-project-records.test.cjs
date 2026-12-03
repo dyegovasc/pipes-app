@@ -435,3 +435,60 @@ test('one-line related lists warn as noncanonical while unreadable forms fail fo
   assert.ok(findings.some((item) => item.code === 'related-format' && item.level === 'error'));
   assert.ok(!findings.some((item) => item.code === 'related-noncanonical'));
 });
+
+function noteWith(created, body) {
+  return ['---', 'title: Note', 'description: Fixture note.', 'version: 1.0', created === null ? null : 'created: ' + created, 'status: draft', 'related: []', '---', body, ''].filter((line) => line !== null).join('\n');
+}
+
+function cutover(root, date) {
+  write(root, 'utils/state/editor-representability.json', JSON.stringify({ cutoverDate: date }));
+}
+
+function unrepresentable(root) {
+  return validateProjectRecords(root).filter((item) => item.code === 'editor-unrepresentable');
+}
+
+test('editor-unrepresentable is an error for a record created after the cutover date, with the file line', (t) => {
+  const root = fixture(t);
+  cutover(root, '2026-01-01');
+  write(root, 'project/00-notes/note-001-a.md', noteWith('2026-07-16', '\nIntro.\n\nCall /api/:id now.'));
+  const items = unrepresentable(root);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].level, 'error');
+  assert.equal(items[0].path, '.pipes/project/00-notes/note-001-a.md');
+  // Frontmatter takes 8 lines, then the body: an empty line, "Intro.", an empty line, then the finding.
+  assert.match(items[0].message, /^line 12: colon-before-name; use /);
+  assert.equal(run({ root, strict: true }).failed, true);
+});
+
+test('editor-unrepresentable is a warning on or before the cutover date, without created, or without a cutover file', (t) => {
+  const root = fixture(t);
+  const body = '\nCall /api/:id now.';
+  write(root, 'project/00-notes/note-001-on.md', noteWith('2026-01-01', body));
+  write(root, 'project/00-notes/note-002-before.md', noteWith('2025-12-31', body));
+  cutover(root, '2026-01-01');
+  assert.deepEqual(unrepresentable(root).map((item) => item.level), ['warning', 'warning']);
+  write(root, 'project/00-notes/note-003-none.md', noteWith(null, body));
+  assert.equal(unrepresentable(root).filter((item) => item.path.endsWith('note-003-none.md'))[0].level, 'warning');
+  fs.rmSync(path.join(root, 'utils/state/editor-representability.json'));
+  write(root, 'project/00-notes/note-004-late.md', noteWith('2030-01-01', body));
+  assert.ok(unrepresentable(root).every((item) => item.level === 'warning'));
+  fs.rmSync(path.join(root, 'project/00-notes/note-003-none.md'));
+  assert.equal(run({ root, strict: true }).failed, false);
+});
+
+test('editor-unrepresentable ignores config.md and files outside the eight areas', (t) => {
+  const root = fixture(t);
+  cutover(root, '2026-01-01');
+  write(root, 'project/00-notes/other.md', noteWith('2026-07-16', '\nCall /api/:id now.'));
+  write(root, 'project/00-notes/config.md', config(COMMON, 'draft') + '\nCall /api/:id now.\n');
+  assert.deepEqual(unrepresentable(root), []);
+});
+
+test('strict mode fails only on the error level of editor-unrepresentable', (t) => {
+  const root = fixture(t);
+  cutover(root, '2026-12-31');
+  write(root, 'project/00-notes/note-001-a.md', noteWith('2026-07-16', '\nCall /api/:id now.'));
+  assert.equal(unrepresentable(root)[0].level, 'warning');
+  assert.equal(run({ root, strict: true }).failed, false);
+});

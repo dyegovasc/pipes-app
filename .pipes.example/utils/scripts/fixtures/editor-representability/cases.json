@@ -1,0 +1,457 @@
+[
+  {
+    "id": "pnl-incident-numbered-item",
+    "construct": "paragraph-after-nested-list",
+    "markdown": "1. Prepare the release\n\n   - Check the notes\n   - Check the version\n\n   Remember the tag before you continue.",
+    "affected": true,
+    "line": 6
+  },
+  {
+    "id": "pnl-bullet-item",
+    "construct": "paragraph-after-nested-list",
+    "markdown": "- Item\n\n  - nested\n\n  Trailing note.",
+    "affected": true,
+    "line": 5
+  },
+  {
+    "id": "pnl-tight-nested-list",
+    "construct": "paragraph-after-nested-list",
+    "markdown": "- Item\n  - nested one\n  - nested two\n\n  Closing text.",
+    "affected": true,
+    "line": 5
+  },
+  {
+    "id": "pnl-after-intro-and-list",
+    "construct": "paragraph-after-nested-list",
+    "markdown": "- Item\n\n  Intro text.\n\n  - nested\n\n  Closing text.",
+    "affected": true,
+    "line": 7
+  },
+  {
+    "id": "pnl-text-before-nested-list",
+    "construct": "paragraph-after-nested-list",
+    "markdown": "- Item\n\n  Intro text.\n\n  - nested one\n  - nested two",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "pnl-nested-item",
+    "construct": "paragraph-after-nested-list",
+    "markdown": "- Item\n  - nested one\n\n  - nested two",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "pnl-top-level-text-after-list",
+    "construct": "paragraph-after-nested-list",
+    "markdown": "- Item\n  - nested\n\nTop-level text.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "pnl-note-in-first-line",
+    "construct": "paragraph-after-nested-list",
+    "markdown": "- Item with the note first\n  - nested one\n  - nested two",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "pnl-note-as-nested-item",
+    "construct": "paragraph-after-nested-list",
+    "markdown": "- Item\n  - nested one\n  - nested two\n  - Note after the sub-steps",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "pnl-paragraphs-only",
+    "construct": "paragraph-after-nested-list",
+    "markdown": "- Item\n\n  First paragraph.\n\n  Second paragraph.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "ols-starts-at-three",
+    "construct": "ordered-list-start",
+    "markdown": "3. Third\n4. Fourth",
+    "affected": true,
+    "line": 1
+  },
+  {
+    "id": "ols-after-paragraph",
+    "construct": "ordered-list-start",
+    "markdown": "Intro paragraph.\n\n2. Two\n3. Three",
+    "affected": true,
+    "line": 3
+  },
+  {
+    "id": "ols-after-heading",
+    "construct": "ordered-list-start",
+    "markdown": "## Steps\n\n5. Five",
+    "affected": true,
+    "line": 3
+  },
+  {
+    "id": "ols-after-fence",
+    "construct": "ordered-list-start",
+    "markdown": "```text\ncode\n```\n\n7. Seven\n8. Eight",
+    "affected": true,
+    "line": 5
+  },
+  {
+    "id": "ols-starts-at-one",
+    "construct": "ordered-list-start",
+    "markdown": "1. One\n2. Two",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "ols-numbered-line-in-paragraph",
+    "construct": "ordered-list-start",
+    "markdown": "Some text\n3. not a list item",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "ols-loose-list",
+    "construct": "ordered-list-start",
+    "markdown": "1. One\n\n2. Two\n\n3. Three",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "ols-continued-after-paragraph",
+    "construct": "ordered-list-start",
+    "markdown": "1. One\n\n   Continuation paragraph.\n\n2. Two",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "ols-split-with-heading",
+    "construct": "ordered-list-start",
+    "markdown": "## Part one\n\n1. One\n2. Two\n\n## Part two\n\n1. Three\n2. Four",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "ols-nested-starts-at-one",
+    "construct": "ordered-list-start",
+    "markdown": "- Item\n\n  1. One\n  2. Two",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "cbn-path-parameter",
+    "construct": "colon-before-name",
+    "markdown": "Call /api/:id for details.",
+    "affected": true,
+    "line": 1
+  },
+  {
+    "id": "cbn-catalogue-pin",
+    "construct": "colon-before-name",
+    "markdown": "The key catalogue:pin is used.",
+    "affected": true,
+    "line": 1
+  },
+  {
+    "id": "cbn-braces",
+    "construct": "colon-before-name",
+    "markdown": "The value {a:b} is an example.",
+    "affected": true,
+    "line": 1
+  },
+  {
+    "id": "cbn-list-item",
+    "construct": "colon-before-name",
+    "markdown": "- First\n- GET /items/:itemId",
+    "affected": true,
+    "line": 2
+  },
+  {
+    "id": "cbn-double-colon",
+    "construct": "colon-before-name",
+    "markdown": "Use std::fs for files.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "cbn-emoji-shortcode",
+    "construct": "colon-before-name",
+    "markdown": "Say :smile: to everyone.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "cbn-escaped-colon",
+    "construct": "colon-before-name",
+    "markdown": "The key catalogue\\:pin is used.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "cbn-colon-space",
+    "construct": "colon-before-name",
+    "markdown": "Note: this is a note.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "cbn-digit",
+    "construct": "colon-before-name",
+    "markdown": "The time is 10:30 today.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "cbn-url",
+    "construct": "colon-before-name",
+    "markdown": "See https://example.com/docs for details.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "cbn-suggested-inline-code",
+    "construct": "colon-before-name",
+    "markdown": "Call `/api/:id` for details.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "cbn-suggested-escaped",
+    "construct": "colon-before-name",
+    "markdown": "Call /api/\\:id for details.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "pit-simple",
+    "construct": "pipe-in-table-code",
+    "markdown": "| Name | Value |\n| --- | --- |\n| `a | b` | text |",
+    "affected": true,
+    "line": 3
+  },
+  {
+    "id": "pit-single-column",
+    "construct": "pipe-in-table-code",
+    "markdown": "| Value |\n| --- |\n| `a|b` |",
+    "affected": true,
+    "line": 3
+  },
+  {
+    "id": "pit-double-pipe",
+    "construct": "pipe-in-table-code",
+    "markdown": "| Name | Value |\n| --- | --- |\n| text | `x || y` |",
+    "affected": true,
+    "line": 3
+  },
+  {
+    "id": "pit-second-row",
+    "construct": "pipe-in-table-code",
+    "markdown": "| Name | Value |\n| --- | --- |\n| plain | text |\n| `a | b` | text |",
+    "affected": true,
+    "line": 4
+  },
+  {
+    "id": "pit-suggested-escaped",
+    "construct": "pipe-in-table-code",
+    "markdown": "| Name | Value |\n| --- | --- |\n| `a \\| b` | text |",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "pit-no-pipe-in-code",
+    "construct": "pipe-in-table-code",
+    "markdown": "| Name | Value |\n| --- | --- |\n| `ab` | text |",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "pit-pipe-outside-code",
+    "construct": "pipe-in-table-code",
+    "markdown": "| Name | Value |\n| --- | --- |\n| `ab` | a text |\n| plain | `code` |",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "pit-prose-code-with-pipe",
+    "construct": "pipe-in-table-code",
+    "markdown": "Use `a | b` in prose.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "pit-fenced-table",
+    "construct": "pipe-in-table-code",
+    "markdown": "```md\n| Name | Value |\n| --- | --- |\n| `a | b` | text |\n```",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "hlb-two-spaces",
+    "construct": "hard-line-break",
+    "markdown": "First line  \nSecond line",
+    "affected": true,
+    "line": 1
+  },
+  {
+    "id": "hlb-backslash",
+    "construct": "hard-line-break",
+    "markdown": "First line\\\nSecond line",
+    "affected": true,
+    "line": 1
+  },
+  {
+    "id": "hlb-three-lines",
+    "construct": "hard-line-break",
+    "markdown": "Line a  \nline b\nline c",
+    "affected": true,
+    "line": 1
+  },
+  {
+    "id": "hlb-in-list-item",
+    "construct": "hard-line-break",
+    "markdown": "- Item line  \n  continued line",
+    "affected": true,
+    "line": 1
+  },
+  {
+    "id": "hlb-two-paragraphs",
+    "construct": "hard-line-break",
+    "markdown": "First paragraph.\n\nSecond paragraph.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "hlb-heading-trailing-spaces",
+    "construct": "hard-line-break",
+    "markdown": "## Heading  \n\nText.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "hlb-table-row-trailing-spaces",
+    "construct": "hard-line-break",
+    "markdown": "| a | b |  \n| --- | --- |  \n| 1 | 2 |  ",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "hlb-last-line-trailing-spaces",
+    "construct": "hard-line-break",
+    "markdown": "Last line  \n\nNext paragraph.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "hlb-one-trailing-space",
+    "construct": "hard-line-break",
+    "markdown": "First line \nSecond line",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "hlb-fenced-trailing-spaces",
+    "construct": "hard-line-break",
+    "markdown": "```text\nline  \nnext\n```",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "hlb-two-list-items",
+    "construct": "hard-line-break",
+    "markdown": "- First line\n- Second line",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "icb-after-paragraph",
+    "construct": "indented-code-block",
+    "markdown": "Paragraph.\n\n    code line\n    more code",
+    "affected": true,
+    "line": 3
+  },
+  {
+    "id": "icb-in-list-item",
+    "construct": "indented-code-block",
+    "markdown": "- Item\n\n      code in item",
+    "affected": true,
+    "line": 3
+  },
+  {
+    "id": "icb-at-start",
+    "construct": "indented-code-block",
+    "markdown": "    code at start\n\nText.",
+    "affected": true,
+    "line": 1
+  },
+  {
+    "id": "icb-after-heading",
+    "construct": "indented-code-block",
+    "markdown": "## Title\n\n    code after heading",
+    "affected": true,
+    "line": 3
+  },
+  {
+    "id": "icb-suggested-fenced",
+    "construct": "indented-code-block",
+    "markdown": "Paragraph.\n\n```text\ncode line\n```",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "icb-continues-paragraph",
+    "construct": "indented-code-block",
+    "markdown": "Paragraph line\n    still the paragraph",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "icb-list-item-paragraph",
+    "construct": "indented-code-block",
+    "markdown": "- Item\n\n    Paragraph in item",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "icb-nested-list-four-spaces",
+    "construct": "indented-code-block",
+    "markdown": "- Item\n    - nested",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "icb-fenced-in-list",
+    "construct": "indented-code-block",
+    "markdown": "- Item\n\n  ```text\n      indented code\n  ```",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "mask-fenced-code",
+    "construct": "colon-before-name",
+    "markdown": "```text\nCall /api/:id\n3. Three\na:b\n```",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "mask-tilde-fence",
+    "construct": "ordered-list-start",
+    "markdown": "~~~text\n4. Four\n~~~",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "mask-inline-code",
+    "construct": "colon-before-name",
+    "markdown": "Call `catalogue:pin` and `/api/:id` now.",
+    "affected": false,
+    "line": null
+  },
+  {
+    "id": "mask-link-destination",
+    "construct": "colon-before-name",
+    "markdown": "See [the docs](https://example.com/a:b) for details.",
+    "affected": false,
+    "line": null
+  }
+]

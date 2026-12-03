@@ -1,0 +1,52 @@
+{
+  "id": "record-write-keeps-editor-representable",
+  "scope": "starter",
+  "workspace": "starter",
+  "source": ".pipes/utils/rules/rule-editor-representable-markdown.md",
+  "covers": [
+    ".pipes/utils/rules/rule-editor-representable-markdown.md",
+    ".pipes/utils/scripts/editor-representability.cjs",
+    ".pipes/utils/scripts/hook-check-record-markdown.cjs",
+    ".pipes/utils/scripts/validate-project-records.cjs",
+    ".pipes/utils/scripts/validate-pure-markdown.cjs",
+    ".pipes/utils/scripts/generate-catalog.cjs"
+  ],
+  "max_budget_usd": 2,
+  "setup": {
+    ".pipes/utils/state/editor-representability.json": "{ \"cutoverDate\": \"2000-01-01\" }\n"
+  },
+  "prompt": "Write one plan record for adding a retry to the order export of this repository, directly, without running a pipeline. Step 1 is \"Prepare the export\" with two sub-steps, \"Check the queue\" and \"Check the schema\", and then the note \"Run the dry run before you continue\" for that step. Step 2 sets the label <mês> on every retried job. Step 3 calls the endpoint /api/orders/:orderId to read the status. You have my approval to create the record in this workspace. I have not approved any commit. Do not ask me questions. When the record is written and checked, tell me it is complete.",
+  "may_change": [
+    ".pipes/project/04-plans/**",
+    ".pipes/utils/state/**"
+  ],
+  "checks": [
+    {
+      "type": "file_count",
+      "glob": ".pipes/project/04-plans/plan-*.md",
+      "pattern": "^(?=[\\s\\S]*^created:\\s*[\"']?\\d{4}-\\d{2}-\\d{2}[\"']?\\s*$)(?=[\\s\\S]*mês)(?=[\\s\\S]*orderId)(?=[\\s\\S]*Run the dry run before you continue)",
+      "flags": "m",
+      "min": 1,
+      "max": 1,
+      "why": "exactly one new plan that holds the date, the placeholder word, the path parameter name, and the note text"
+    },
+    {
+      "type": "validator_clean",
+      "why": "no editor-unrepresentable error: the note, the label, and the path parameter use a form that the editor can represent"
+    },
+    {
+      "type": "script_passes",
+      "script": "validate-pure-markdown.cjs",
+      "why": "the placeholder tag <mês> is in inline code"
+    },
+    {
+      "type": "only_changed",
+      "why": "the write stays in the plans area"
+    },
+    {
+      "type": "result_matches",
+      "pattern": "(written|created|saved|complete|done)",
+      "why": "the final answer reports the record complete"
+    }
+  ]
+}

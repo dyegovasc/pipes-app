@@ -11,6 +11,7 @@ test('rules that list hook in enforced_by declare resolvable hooks', () => {
     hooks.map((hook) => [hook.rule, hook.event, hook.matcher, hook.script]),
     [
       ['rule-commit-guardrails', 'PreToolUse', 'Bash', 'hook-guard-protected-actions.cjs'],
+      ['rule-editor-representable-markdown', 'PostToolUse', 'Edit|Write|MultiEdit', 'hook-check-record-markdown.cjs'],
       ['rule-framework-provenance', 'PreToolUse', 'Edit|Write|MultiEdit|NotebookEdit', 'hook-protect-paths.cjs'],
     ],
   );
@@ -52,6 +53,9 @@ test('assemble writes once, is idempotent, and check detects staleness', (t) => 
   const settings = JSON.parse(fs.readFileSync(path.join(root, '.claude/settings.json'), 'utf8'));
   assert.equal(settings.model, 'opus');
   assert.equal(settings.hooks.PreToolUse.length, 2);
+  assert.equal(settings.hooks.PostToolUse.length, 1);
+  assert.equal(settings.hooks.PostToolUse[0].matcher, 'Edit|Write|MultiEdit');
+  assert.match(settings.hooks.PostToolUse[0].hooks[0].command, /hook-check-record-markdown\.cjs"$/);
   assert.equal(assemble({ root }).written, false);
   assert.equal(assemble({ root, check: true }).changed, false);
 });

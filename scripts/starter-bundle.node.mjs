@@ -125,11 +125,11 @@ test('content comparison ignores the zlib compression level', async (context) =>
   assert.ok(!bundleContentEquals(compressed, repack(compressed, (b) => { b.frameworkVersion = '1.0.2'; })));
 });
 
-test('the 2.4.0 bundle of this repository keeps the released manifest and archive bytes', () => {
-  const { compressed } = buildStarterBundle({ root: REPO_ROOT, version: '2.4.0' });
-  const verified = verifyStarterBundle(compressed, { version: '2.4.0', manifestSha256: 'b6e52c9ec962bd88b9c55efa4b97656642bb9aaf9b689cb194e6c578f24cee6b' });
-  assert.equal(sha256(verified.files.get('framework-baseline.json.gz')), '554c8e54110f01f0d7726103c9dc105a284b637fe9c4fd95947fe4742b82b5a5');
-  assert.equal(verified.files.size, 269);
+test('the 2.4.1 bundle of this repository keeps the released manifest and archive bytes', () => {
+  const { compressed } = buildStarterBundle({ root: REPO_ROOT, version: '2.4.1' });
+  const verified = verifyStarterBundle(compressed, { version: '2.4.1', manifestSha256: '1ca1ef5ff60d6163ff1c91eb0f113011f35bff2bd3972f4a9aec745f371c3060' });
+  assert.equal(sha256(verified.files.get('framework-baseline.json.gz')), '59409691c203d73407b67ef189db11bd7d6d3f432e5d302c4c479f3c86d1e9ab');
+  assert.equal(verified.files.size, 276);
   assert.deepEqual(compareWithStarterTree(verified, REPO_ROOT), []);
 });
 
