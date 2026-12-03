@@ -344,6 +344,8 @@ test('starter capabilities remain present while installed workspaces may extend 
       'assemble-hooks.cjs',
       'assemble-rule-skills.cjs',
       'delivery-profile.cjs',
+      'editor-representability.cjs',
+      'hook-check-record-markdown.cjs',
       'hook-guard-protected-actions.cjs',
       'hook-protect-paths.cjs',
       'report-metrics.cjs',
@@ -352,6 +354,9 @@ test('starter capabilities remain present while installed workspaces may extend 
       'verify-starter.cjs',
     ].sort(),
   );
+
+  // The cutover date of rule-editor-representable-markdown belongs to a workspace, never to the starter.
+  assert.equal(fs.existsSync(path.join(ROOT, 'utils/state/editor-representability.json')), false, 'the starter holds no cutover file');
 
   const removed = [
     'utils/loops/operational-kernel.md',

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require('node:fs');
 const path = require('node:path');
+const representability = require('./editor-representability.cjs');
 
 const DEFAULT_PIPE_ROOT = path.resolve(__dirname, '..', '..');
 const GENERATED_WRAPPERS = [
@@ -132,6 +133,53 @@ function finding(source, index, markup) {
   };
 }
 
+// Element names of the HTML specification. A tag with one of these names is an HTML element;
+// any other tag name is a placeholder tag, such as <mês> or <name>.
+const HTML_ELEMENTS = new Set((
+  'a abbr address area article aside audio b base bdi bdo blockquote body br button canvas caption cite code col colgroup '
+  + 'data datalist dd del details dfn dialog div dl dt em embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 '
+  + 'head header hgroup hr html i iframe img input ins kbd label legend li link main map mark menu meta meter nav noscript '
+  + 'object ol optgroup option output p param picture pre progress q rp rt ruby s samp script section select slot small '
+  + 'source span strong style sub summary sup table tbody td template textarea tfoot th thead time title tr track u ul var '
+  + 'video wbr center font marquee'
+).split(' '));
+const ELEMENT_FORMS = {
+  br: 'a blank line that starts a new paragraph',
+  b: 'bold text with **double asterisks**',
+  strong: 'bold text with **double asterisks**',
+  i: 'emphasis with *single asterisks*',
+  em: 'emphasis with *single asterisks*',
+  a: 'a Markdown link [text](url)',
+  img: 'a Markdown image ![alt](url)',
+  ul: 'a Markdown bullet list',
+  ol: 'a Markdown numbered list',
+  li: 'a Markdown list item',
+  table: 'a Markdown table',
+  code: 'inline code',
+  pre: 'a fenced code block',
+  p: 'a paragraph separated by blank lines',
+  div: 'paragraphs, headings, or lists',
+  span: 'plain text, emphasis, or inline code',
+  hr: 'a Markdown thematic break (---)',
+};
+const GENERIC_ELEMENT_FORM = 'Markdown structure: paragraphs, headings, lists, tables, links, or emphasis';
+const PLACEHOLDER_FORM = 'put the text in inline code';
+
+function tagName(markup) {
+  return markup.match(/^<\/?([^\s/>]+)/)?.[1] || '';
+}
+
+function classifyTag(markup) {
+  const name = tagName(markup);
+  const lower = name.toLowerCase();
+  if (HTML_ELEMENTS.has(lower)) return { type: 'html-element', suggestedForm: ELEMENT_FORMS[lower] || GENERIC_ELEMENT_FORM };
+  return { type: 'placeholder-tag', suggestedForm: PLACEHOLDER_FORM };
+}
+
+// The tag pattern of every earlier version. A match of the wider pattern that this one misses is a new tag match.
+const TAG_PATTERN_ASCII = /<\/?[A-Za-z][A-Za-z0-9_.:$-]*(?=[\t\n\f\r />])(?:[^<>"']|"[^"]*"|'[^']*')*>/g;
+const TAG_PATTERN = /<\/?[\p{L}][\p{L}\p{N}_.:$-]*(?=[\t\n\f\r />])(?:[^<>"']|"[^"]*"|'[^']*')*>/gu;
+
 function findRawHtml(content) {
   const source = String(content);
   const chars = source.split('');
@@ -141,8 +189,16 @@ function findRawHtml(content) {
   maskInlineCode(chars);
   const visible = chars.join('');
   const findings = [];
+  const knownStarts = new Set([...visible.matchAll(TAG_PATTERN_ASCII)].map((match) => match.index));
+  for (const match of visible.matchAll(TAG_PATTERN)) {
+    const markup = source.slice(match.index, match.index + match[0].length);
+    findings.push({
+      ...finding(source, match.index, markup),
+      ...classifyTag(markup),
+      newMatch: !knownStarts.has(match.index),
+    });
+  }
   const patterns = [
-    /<\/?[A-Za-z][A-Za-z0-9_.:$-]*(?=[\t\n\f\r />])(?:[^<>"']|"[^"]*"|'[^']*')*>/g,
     /<![A-Za-z][^>]*>/g,
     /<!\[CDATA\[[\s\S]*?\]\]>/g,
     /<\?[^>]*\?>/g,
@@ -150,19 +206,38 @@ function findRawHtml(content) {
   ];
   for (const pattern of patterns) {
     for (const match of visible.matchAll(pattern)) {
-      findings.push(finding(source, match.index, source.slice(match.index, match.index + match[0].length)));
+      findings.push({
+        ...finding(source, match.index, source.slice(match.index, match.index + match[0].length)),
+        type: 'html-element',
+        suggestedForm: GENERIC_ELEMENT_FORM,
+        newMatch: false,
+      });
     }
   }
   const unclosedComment = visible.indexOf('<!--');
-  if (unclosedComment >= 0) findings.push(finding(source, unclosedComment, '<!--'));
+  if (unclosedComment >= 0) findings.push({ ...finding(source, unclosedComment, '<!--'), type: 'html-element', suggestedForm: GENERIC_ELEMENT_FORM, newMatch: false });
   return findings.sort((left, right) => left.line - right.line || left.column - right.column);
 }
 
-function validateMarkdownFiles(files) {
+function createdOf(content) {
+  const block = String(content).match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  return block?.[1].match(/^created:\s*(\S+)\s*$/m)?.[1].replace(/^["']|["']$/g, '');
+}
+
+// Adds the level of each finding. Only a new tag match in a project record can be an error after the cutover date.
+function inspectMarkdown(content, { path: recordPath = '', pipeRoot = DEFAULT_PIPE_ROOT } = {}) {
+  const projectRecord = representability.isProjectRecord(recordPath);
+  const level = projectRecord
+    ? representability.findingLevel(createdOf(content), representability.readCutoverDate(pipeRoot))
+    : 'warning';
+  return findRawHtml(content).map((issue) => ({ ...issue, level: issue.newMatch ? level : 'error' }));
+}
+
+function validateMarkdownFiles(files, options = {}) {
   const findings = [];
   for (const file of [...new Set(files.map((item) => path.resolve(item)))].sort()) {
     const content = fs.readFileSync(file, 'utf8');
-    for (const issue of findRawHtml(content)) findings.push({ file, ...issue });
+    for (const issue of inspectMarkdown(content, { path: file, pipeRoot: options.pipeRoot })) findings.push({ file, ...issue });
   }
   return findings;
 }
@@ -197,10 +272,11 @@ function report(findings, root) {
   }
   for (const issue of findings) {
     const label = issue.file ? path.relative(root, issue.file) || path.basename(issue.file) : issue.label;
-    console.error('[error] ' + label + ':' + issue.line + ':' + issue.column + ' — raw HTML: ' + issue.markup);
+    console.error('[' + issue.level + '] ' + label + ':' + issue.line + ':' + issue.column + ' — raw HTML: ' + issue.markup + '; use ' + issue.suggestedForm);
   }
-  console.error('Summary: error=' + findings.length);
-  process.exitCode = 1;
+  const errors = findings.filter((issue) => issue.level === 'error').length;
+  console.error('Summary: error=' + errors + ' warning=' + (findings.length - errors));
+  if (errors) process.exitCode = 1;
 }
 
 function runCli() {
@@ -208,14 +284,14 @@ function runCli() {
   const workspaceRoot = path.dirname(options.pipeRoot);
   if (options.stdin) {
     const content = fs.readFileSync(0, 'utf8');
-    const findings = findRawHtml(content).map((issue) => ({ label: options.label, ...issue }));
+    const findings = inspectMarkdown(content, { path: options.label, pipeRoot: options.pipeRoot }).map((issue) => ({ label: options.label, ...issue }));
     report(findings, workspaceRoot);
     return;
   }
   const files = options.targets.length
     ? options.targets.flatMap(markdownFiles)
     : defaultMarkdownFiles(options.pipeRoot);
-  report(validateMarkdownFiles(files), workspaceRoot);
+  report(validateMarkdownFiles(files, { pipeRoot: options.pipeRoot }), workspaceRoot);
 }
 
 if (require.main === module) runCli();
@@ -224,6 +300,7 @@ module.exports = {
   defaultMarkdownFiles,
   findRawHtml,
   generatedSkillFiles,
+  inspectMarkdown,
   markdownFiles,
   parseArgs,
   validateMarkdownFiles,

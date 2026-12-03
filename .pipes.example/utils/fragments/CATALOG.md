@@ -10,7 +10,7 @@ domain: all
 **Total Fragments:** 110
 **Total Pipelines:** 18
 **Total Loops:** 5
-**Total Rules:** 27
+**Total Rules:** 28
 
 > Generated for discovery. The listed Markdown sources remain authoritative.
 
@@ -199,6 +199,7 @@ domain: all
 | `rule-commit-guardrails` | Commit Guardrails | safety | binding | Protects staging, commits, pushes, publishing, and deployments from happening without explicit scope and approval. |
 | `rule-deterministic-enforcement` | Deterministic Enforcement | governance | binding | Requires every rule to declare how it is enforced and backs protected effects with hooks, CI checks, or managed settings. |
 | `rule-durable-record-routing` | Durable Record Routing | record | binding | Places durable information in the record type that owns it. |
+| `rule-editor-representable-markdown` | Editor-Representable Markdown | validation | binding | Keeps project records free of six Markdown constructs that the Pipes Local editor cannot represent, and gives the equivalent form of each. |
 | `rule-evidence-and-validation` | Evidence And Validation | validation | binding | Requires completion claims to be supported by relevant concrete checks. |
 | `rule-framework-provenance` | Framework Provenance | governance | binding | Defines deterministic framework release metadata, ownership, versioning, and installed-provenance safety. |
 | `rule-frontmatter-title-only` | Frontmatter-Only Title | record | binding | Requires every Pipes-generated project record, AI instruction, and project-configured rule to keep its title solely in frontmatter, with no restated title in the body. |

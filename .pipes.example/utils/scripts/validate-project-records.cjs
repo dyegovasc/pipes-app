@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require('node:fs');
 const { inspectArtifactRecords } = require('./project-artifact-validation.cjs');
+const representability = require('./editor-representability.cjs');
 const path = require('node:path');
 
 const DEFAULT_ROOT = path.resolve(__dirname, '..', '..');
@@ -406,9 +407,22 @@ function validateSpecTraceability(root, findings) {
   }
 }
 
+// Constructs that the Pipes Local editor cannot represent (rule-editor-representable-markdown).
+// The level follows the record `created` date and the workspace cutover date.
+function validateEditorRepresentability(file, recordPath, record, cutoverDate, findings) {
+  if (!representability.isProjectRecord(file)) return;
+  const level = representability.findingLevel(record.values.created, cutoverDate);
+  const prefix = record.content.slice(0, record.content.length - record.body.length);
+  const offset = prefix.split('\n').length - 1;
+  for (const item of representability.scan(record.body)) {
+    finding(findings, level, recordPath, 'editor-unrepresentable', 'line ' + (offset + item.line) + ': ' + item.construct + '; use ' + item.suggestedForm);
+  }
+}
+
 function validateProjectRecords(root = DEFAULT_ROOT, options = {}) {
   const absoluteRoot = path.resolve(root);
   const findings = [];
+  const cutoverDate = representability.readCutoverDate(absoluteRoot);
   for (const [area, prefix] of AREAS) {
     const areaPath = path.join(absoluteRoot, 'project', area);
     const configPath = path.join(areaPath, 'config.md');
@@ -443,6 +457,7 @@ function validateProjectRecords(root = DEFAULT_ROOT, options = {}) {
       validateRelated(absoluteRoot, recordPath, record.related, findings);
       if (record.relatedStyle === 'flow') finding(findings, 'warning', recordPath, 'related-noncanonical', 'Write `related` as a YAML block list: `related: []` or one `  - path` line per file.');
       if (area === '03-missions') validateMission(absoluteRoot, recordPath, record, findings);
+      validateEditorRepresentability(file, recordPath, record, cutoverDate, findings);
     }
   }
   findings.push(...inspectArtifactRecords(absoluteRoot, frontmatter, options));

@@ -1,6 +1,11 @@
 #!/usr/bin/env node
+// Writes utils/fragments/CATALOG.md from the Markdown inventory of one Pipes root.
+// It also writes one state file, utils/state/editor-representability.json, once: the cutover date of
+// rule-editor-representable-markdown. It writes that file only in a Pipes root that holds the rule, never in
+// the starter (.pipes.example), and never changes an existing file. A future check mode must not write it.
 const fs = require('node:fs');
 const path = require('node:path');
+const { ensureCutoverDate } = require('./editor-representability.cjs');
 
 const DEFAULT_ROOT = path.resolve(__dirname, '..', '..');
 const CANONICAL_ROOT = '.pipes';
@@ -138,7 +143,8 @@ function generateCatalog(root = DEFAULT_ROOT) {
   const out = path.join(absoluteRoot, 'utils/fragments/CATALOG.md');
   const content = renderCatalog(items);
   fs.writeFileSync(out, content, 'utf8');
-  return { out, items, content };
+  const cutover = ensureCutoverDate(absoluteRoot);
+  return { out, items, content, cutover };
 }
 
 if (require.main === module) {

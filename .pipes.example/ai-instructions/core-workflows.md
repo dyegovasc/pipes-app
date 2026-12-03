@@ -1,7 +1,7 @@
 ---
 title: Pipes Workflow Contract
 description: Pipes operating contract for pipelines, loops, missions, records, roles, and scripts; read before running any workflow.
-version: 1.1
+version: 1.2
 assembly: reference
 ---
 # Core: Pipes Workflow Contract
@@ -171,6 +171,6 @@ Create or update a record only when the information has durable value. Link by p
 
 ## Script Boundary
 
-Scripts may assemble instruction wrappers, pipeline skills, loop skills, hook settings, catalogs, and source maps; run as read-only deterministic gate hooks that return allow, ask, or deny under `rule-deterministic-enforcement`; validate Markdown and inspect project records without mutation; and deterministically generate or validate versioned framework provenance metadata under `rule-framework-provenance`. They may validate their own generated output in development tests. They must not select mission actions, own mission state, schedule work, infer workspace history, overwrite installed provenance without authority, or require agents to serialize ordinary reasoning into data.
+Scripts may assemble instruction wrappers, pipeline skills, loop skills, hook settings, catalogs, and source maps; run as read-only deterministic gate hooks that return allow, ask, or deny, and as a read-only PostToolUse hook that returns context for the agent, under `rule-deterministic-enforcement`; write one cutover state file once through `generate-catalog.cjs` under `rule-editor-representable-markdown`; validate Markdown and inspect project records without mutation; and deterministically generate or validate versioned framework provenance metadata under `rule-framework-provenance`. They may validate their own generated output in development tests. They must not select mission actions, own mission state, schedule work, infer workspace history, overwrite installed provenance without authority, or require agents to serialize ordinary reasoning into data.
 
 Generated wrappers, skills, catalogs, and maps are derived discovery surfaces. Framework manifests, baseline archives, and fork controls are deterministic release or installed-provenance metadata governed by canonical Markdown and explicit authority. Their exact targets depend on the current project. When canonical Markdown changes, follow project instructions to refresh only affected generated surfaces and metadata, verify canonical `.pipes/` targets, and never treat generated output as a replacement operating contract.
